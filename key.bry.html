@@ -1,0 +1,1980 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="KEYGRATIS.ID - Platform untuk mendapatkan key gratis dengan mudah dan selamat">
+    <meta name="keywords" content="key gratis, free key, indonesia, malaysia, gaming">
+    <meta name="author" content="KEYGRATIS.ID">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="KEYGRATIS.ID - Dapatkan Key Gratis Anda">
+    <meta property="og:description" content="Platform terpercaya untuk pengguna Indonesia & Malaysia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    
+    <title>KEYGRATIS.ID - Dapatkan Key Gratis Anda</title>
+    
+    <!-- Preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           RESET & BASIC STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-black: #000000;
+            --bg-dark: #0a0a0a;
+            --bg-card: #121212;
+            --neon-blue: #00d2ff;
+            --neon-blue-dark: #0099cc;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --text-dim: #666666;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --error: #ff4444;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--neon-blue);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        input, select {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-blue-dark));
+            color: var(--bg-black);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--neon-blue);
+            color: var(--bg-black);
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: var(--text-white);
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--bg-black);
+        }
+
+        .btn-success:hover {
+            background: #00cc6a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        header {
+            background-color: var(--bg-dark);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 5px 10px;
+            background: transparent;
+            border: 1px solid var(--text-dim);
+            color: var(--text-gray);
+            border-radius: 3px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .admin-btn {
+            opacity: 0.3;
+            font-size: 0.8rem;
+        }
+
+        .admin-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            background: linear-gradient(135deg, var(--bg-black) 0%, #0a0a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 210, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 210, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 span {
+            color: var(--neon-blue);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* ============================================
+           SECURITY SECTION
+           ============================================ */
+        .security {
+            padding: 80px 0;
+            background-color: var(--bg-dark);
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .security-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .security-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 5px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .security-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .security-card h3 {
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .security-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           AUTH PAGES (Register)
+           ============================================ */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            background: linear-gradient(135deg, var(--bg-black) 0%, #0a0a1a 100%);
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            color: var(--neon-blue);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-black);
+            border: 1px solid var(--text-dim);
+            border-radius: 5px;
+            color: var(--text-white);
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--neon-blue);
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 0.5rem;
+        }
+
+        /* ============================================
+           SUCCESS NOTIFICATION
+           ============================================ */
+        .success-card {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .success-card h2 {
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .success-card .warning-message {
+            background: rgba(255, 170, 0, 0.1);
+            border: 1px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            color: var(--warning);
+        }
+
+        /* ============================================
+           ADMIN PANEL
+           ============================================ */
+        .admin-panel {
+            min-height: 100vh;
+            padding: 100px 20px 50px;
+            background: var(--bg-dark);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-header h1 {
+            color: var(--neon-blue);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+        }
+
+        .admin-section {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .admin-section h2 {
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--neon-blue);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: rgba(255, 170, 0, 0.2);
+            color: var(--warning);
+        }
+
+        .status-sent {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+        }
+
+        .status-used {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        /* Key Management */
+        .key-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .key-input-group input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            background: var(--bg-black);
+            border: 1px solid var(--text-dim);
+            border-radius: 5px;
+            color: var(--text-white);
+        }
+
+        /* Activity Log */
+        .activity-log {
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--bg-black);
+            border-radius: 5px;
+            padding: 1rem;
+        }
+
+        .log-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        .log-time {
+            color: var(--neon-blue);
+            margin-right: 0.5rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background-color: var(--bg-dark);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--neon-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-right {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            }
+
+            .header-right.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .key-input-group {
+                flex-direction: column;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .admin-actions {
+                justify-content: center;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+
+        /* ============================================
+           NOTIFICATION TOAST
+           ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            color: var(--text-white);
+            font-weight: 500;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        .toast-success {
+            background: var(--success);
+        }
+
+        .toast-error {
+            background: var(--error);
+        }
+
+        .toast-info {
+            background: var(--neon-blue);
+            color: var(--bg-black);
+        }
+
+        .toast-warning {
+            background: var(--warning);
+            color: var(--bg-black);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Modal for sending key */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            color: var(--neon-blue);
+        }
+
+        .modal-close {
+            background: transparent;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* ============================================
+           COOKIE/PRIVACY NOTICE (GDPR Compliance)
+           ============================================ */
+        .cookie-notice {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border-top: 2px solid var(--neon-blue);
+            padding: 1.5rem;
+            z-index: 9999;
+            display: none;
+        }
+
+        .cookie-notice.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .cookie-notice-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-notice-text {
+            flex: 1;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .cookie-notice-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ============================================
+           DISCLAIMER NOTICE
+           ============================================ */
+        .disclaimer-notice {
+            background: rgba(255, 170, 0, 0.1);
+            border: 1px solid var(--warning);
+            padding: 1rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">KEYGRATIS.ID</div>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+            <div class="header-right" id="headerRight">
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="id">ID</button>
+                    <button class="lang-btn" data-lang="ms">MS</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn admin-btn" onclick="showPage('admin-login')" data-translate="admin">Admin</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         PAGES CONTAINER
+         ============================================ -->
+    <main id="mainContent">
+        <!-- Content will be dynamically loaded -->
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-translate="about">Tentang Kami</h4>
+                    <p style="color: var(--text-gray); font-size: 0.9rem;" data-translate="aboutDesc">
+                        KEYGRATIS.ID adalah platform untuk mendapatkan key gratis dengan mudah dan selamat.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quickLinks">Pautan Cepat</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')" data-translate="home">Utama</a></li>
+                        <li><a href="#" onclick="showPage('register')" data-translate="register">Daftar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="legal">Legal</h4>
+                    <ul>
+                        <li><a href="#" onclick="showTerms()" data-translate="terms">Terma & Syarat</a></li>
+                        <li><a href="#" onclick="showPrivacy()" data-translate="privacy">Dasar Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> KEYGRATIS.ID. All Rights Reserved.</p>
+                <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-dim);">
+                    ⚠️ Platform ini untuk tujuan pendidikan dan demo sahaja.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================ -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ============================================
+         MODAL (For sending key)
+         ============================================ -->
+    <div id="keyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="sendKey">Hantar Key</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label data-translate="selectKey">Pilih Key</label>
+                    <select id="keySelect"></select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="message">Mesej (Optional)</label>
+                    <input type="text" id="keyMessage" placeholder="Terima kasih telah mendaftar...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()" data-translate="cancel">Batal</button>
+                <button class="btn btn-success" onclick="confirmSendKey()" data-translate="confirm">Hantar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         COOKIE/PRIVACY NOTICE (GDPR)
+         ============================================ -->
+    <div id="cookieNotice" class="cookie-notice">
+        <div class="cookie-notice-content">
+            <div class="cookie-notice-text">
+                🍪 Kami menggunakan cookies untuk meningkatkan pengalaman anda. 
+                Dengan menggunakan laman web ini, anda bersetuju dengan Dasar Privasi kami.
+            </div>
+            <div class="cookie-notice-buttons">
+                <button class="btn btn-outline" onclick="acceptCookies()">Terima</button>
+                <button class="btn btn-primary" onclick="showPrivacy()">Dasar Privasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ============================================
+        // TRANSLATIONS (ID, MS, EN)
+        // ============================================
+        const translations = {
+            id: {
+                admin: "Admin",
+                home: "Utama",
+                register: "Daftar",
+                about: "Tentang Kami",
+                aboutDesc: "KEYGRATIS.ID adalah platform untuk mendapatkan key gratis dengan mudah dan selamat.",
+                quickLinks: "Pautan Cepat",
+                legal: "Legal",
+                terms: "Terma & Syarat",
+                privacy: "Dasar Privasi",
+                heroTitle: "Dapatkan Key Gratis Anda - <span>Mudah & Selamat</span>",
+                heroSubtitle: "Platform terpercaya untuk pengguna Indonesia & Malaysia. Daftar sekarang dan dapatkan key gratis Anda!",
+                startRegister: "Mulai Daftar",
+                learnMore: "Pelajari Lebih",
+                security1: "Data Aman",
+                security1Desc: "Data anda dijaga dengan enkripsi terkini",
+                security2: "Proses Mudah",
+                security2Desc: "Daftar dalam hitungan menit",
+                security3: "Support 24/7",
+                security3Desc: "Tim kami siap membantu anda",
+                registerTitle: "Daftar Sekarang",
+                registerSubtitle: "Isi informasi anda untuk mendapatkan key gratis",
+                fullName: "Nama Lengkap",
+                phone: "Nombor Telefon",
+                phoneNote: "Gunakan format +62 (Indonesia) atau +60 (Malaysia)",
+                registerBtn: "Tekan Daftar",
+                successTitle: "✅ SELAMAT ANDA SUDAH DAFTAR!",
+                successMessage: "Sila tunggu respon daripada admin untuk mendapatkan key gratis.",
+                warningMessage: "⚠️ Jika tiada respon, kemungkinan key sudah diberi kepada orang lain.",
+                backToHome: "Kembali ke Utama",
+                adminLogin: "Login Admin",
+                adminCredentials: "Masukkan kredensial admin",
+                username: "Username",
+                password: "Kata Sandi",
+                loginBtn: "Login",
+                adminPanel: "Panel Admin",
+                dashboard: "Dashboard",
+                users: "Pengguna",
+                keys: "Key",
+                activityLog: "Log Aktiviti",
+                totalUsers: "Total Pengguna",
+                keysSent: "Key Dikirim",
+                pending: "Menunggu",
+                userList: "Daftar Pengguna",
+                name: "Nama",
+                phone: "Telefon",
+                registeredAt: "Terdaftar",
+                minutesAgo: "Menit Lalu",
+                status: "Status",
+                action: "Aksi",
+                sendKey: "Hantar Key",
+                keyManagement: "Pengurusan Key",
+                addKey: "Tambah Key",
+                keyList: "Daftar Key",
+                key: "Key",
+                used: "Digunakan",
+                yes: "Ya",
+                no: "Tidak",
+                logout: "Logout",
+                selectKey: "Pilih Key",
+                message: "Mesej",
+                cancel: "Batal",
+                confirm: "Hantar",
+                delete: "Padam",
+                noUsers: "Tiada pengguna berdaftar",
+                noKeys: "Tiada key tersedia",
+                termsTitle: "Terma & Syarat",
+                privacyTitle: "Dasar Privasi"
+            },
+            ms: {
+                admin: "Admin",
+                home: "Utama",
+                register: "Daftar",
+                about: "Tentang Kami",
+                aboutDesc: "KEYGRATIS.ID adalah platform untuk mendapatkan key gratis dengan mudah dan selamat.",
+                quickLinks: "Pautan Cepat",
+                legal: "Legal",
+                terms: "Terma & Syarat",
+                privacy: "Dasar Privasi",
+                heroTitle: "Dapatkan Key Gratis Anda - <span>Mudah & Selamat</span>",
+                heroSubtitle: "Platform dipercayai untuk pengguna Indonesia & Malaysia. Daftar sekarang dan dapatkan key gratis anda!",
+                startRegister: "Mulai Daftar",
+                learnMore: "Ketahui Lebih",
+                security1: "Data Selamat",
+                security1Desc: "Data anda dijaga dengan enkripsi terkini",
+                security2: "Proses Mudah",
+                security2Desc: "Daftar dalam hitungan minit",
+                security3: "Sokongan 24/7",
+                security3Desc: "Pasukan kami siap membantu anda",
+                registerTitle: "Daftar Sekarang",
+                registerSubtitle: "Isi maklumat anda untuk mendapatkan key gratis",
+                fullName: "Nama Penuh",
+                phone: "Nombor Telefon",
+                phoneNote: "Gunakan format +62 (Indonesia) atau +60 (Malaysia)",
+                registerBtn: "Tekan Daftar",
+                successTitle: "✅ SELAMAT ANDA SUDAH DAFTAR!",
+                successMessage: "Sila tunggu respon daripada admin untuk mendapatkan key gratis.",
+                warningMessage: "⚠️ Jika tiada respon, kemungkinan key sudah diberi kepada orang lain.",
+                backToHome: "Kembali ke Utama",
+                adminLogin: "Login Admin",
+                adminCredentials: "Masukkan kelayakan admin",
+                username: "Nama Pengguna",
+                password: "Kata Laluan",
+                loginBtn: "Login",
+                adminPanel: "Panel Admin",
+                dashboard: "Papan Pemuka",
+                users: "Pengguna",
+                keys: "Key",
+                activityLog: "Log Aktiviti",
+                totalUsers: "Jumlah Pengguna",
+                keysSent: "Key Dikirim",
+                pending: "Menunggu",
+                userList: "Senarai Pengguna",
+                name: "Nama",
+                phone: "Telefon",
+                registeredAt: "Terdaftar",
+                minutesAgo: "Minit Lalu",
+                status: "Status",
+                action: "Tindakan",
+                sendKey: "Hantar Key",
+                keyManagement: "Pengurusan Key",
+                addKey: "Tambah Key",
+                keyList: "Senarai Key",
+                key: "Key",
+                used: "Digunakan",
+                yes: "Ya",
+                no: "Tidak",
+                logout: "Logout",
+                selectKey: "Pilih Key",
+                message: "Mesej",
+                cancel: "Batal",
+                confirm: "Hantar",
+                delete: "Padam",
+                noUsers: "Tiada pengguna berdaftar",
+                noKeys: "Tiada key tersedia",
+                termsTitle: "Terma & Syarat",
+                privacyTitle: "Dasar Privasi"
+            },
+            en: {
+                admin: "Admin",
+                home: "Home",
+                register: "Register",
+                about: "About Us",
+                aboutDesc: "KEYGRATIS.ID is a platform to get free keys easily and securely.",
+                quickLinks: "Quick Links",
+                legal: "Legal",
+                terms: "Terms & Conditions",
+                privacy: "Privacy Policy",
+                heroTitle: "Get Your Free Key - <span>Easy & Secure</span>",
+                heroSubtitle: "Trusted platform for Indonesian & Malaysian users. Register now and get your free key!",
+                startRegister: "Start Register",
+                learnMore: "Learn More",
+                security1: "Secure Data",
+                security1Desc: "Your data is protected with latest encryption",
+                security2: "Easy Process",
+                security2Desc: "Register in minutes",
+                security3: "24/7 Support",
+                security3Desc: "Our team is ready to help you",
+                registerTitle: "Register Now",
+                registerSubtitle: "Fill in your information to get free key",
+                fullName: "Full Name",
+                phone: "Phone Number",
+                phoneNote: "Use +62 (Indonesia) or +60 (Malaysia) format",
+                registerBtn: "Press Register",
+                successTitle: "✅ CONGRATULATIONS YOU'RE REGISTERED!",
+                successMessage: "Please wait for admin response to get your free key.",
+                warningMessage: "⚠️ If no response, the key may have been given to someone else.",
+                backToHome: "Back to Home",
+                adminLogin: "Admin Login",
+                adminCredentials: "Enter admin credentials",
+                username: "Username",
+                password: "Password",
+                loginBtn: "Login",
+                adminPanel: "Admin Panel",
+                dashboard: "Dashboard",
+                users: "Users",
+                keys: "Keys",
+                activityLog: "Activity Log",
+                totalUsers: "Total Users",
+                keysSent: "Keys Sent",
+                pending: "Pending",
+                userList: "User List",
+                name: "Name",
+                phone: "Phone",
+                registeredAt: "Registered",
+                minutesAgo: "Minutes Ago",
+                status: "Status",
+                action: "Action",
+                sendKey: "Send Key",
+                keyManagement: "Key Management",
+                addKey: "Add Key",
+                keyList: "Key List",
+                key: "Key",
+                used: "Used",
+                yes: "Yes",
+                no: "No",
+                logout: "Logout",
+                selectKey: "Select Key",
+                message: "Message",
+                cancel: "Cancel",
+                confirm: "Send",
+                delete: "Delete",
+                noUsers: "No registered users",
+                noKeys: "No keys available",
+                termsTitle: "Terms & Conditions",
+                privacyTitle: "Privacy Policy"
+            }
+        };
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        let currentLang = 'id';
+        let isAdmin = false;
+        let selectedUserId = null;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                document.getElementById('currentYear').textContent = new Date().getFullYear();
+                setupEventListeners();
+                loadFromLocalStorage();
+                checkCookieConsent();
+                showPage('home');
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showToast('Error loading page. Please refresh.', 'error');
+            }
+        });
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        function setupEventListeners() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const headerRight = document.getElementById('headerRight');
+            
+            if (menuToggle && headerRight) {
+                menuToggle.addEventListener('click', () => {
+                    headerRight.classList.toggle('active');
+                });
+            }
+
+            // Language selector
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentLang = e.target.dataset.lang;
+                    updateTranslations();
+                });
+            });
+
+            // Online/Offline detection
+            window.addEventListener('online', () => {
+                showToast('Connection restored', 'success');
+            });
+
+            window.addEventListener('offline', () => {
+                showToast('No internet connection', 'warning');
+            });
+        }
+
+        // ============================================
+        // COOKIE CONSENT (GDPR Compliance)
+        // ============================================
+        function checkCookieConsent() {
+            const consent = localStorage.getItem('cookieConsent');
+            if (!consent) {
+                setTimeout(() => {
+                    document.getElementById('cookieNotice').classList.add('show');
+                }, 2000);
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookieConsent', 'true');
+            document.getElementById('cookieNotice').classList.remove('show');
+            showToast('Thank you!', 'success');
+        }
+
+        // ============================================
+        // LOCAL STORAGE FUNCTIONS
+        // ============================================
+        function loadFromLocalStorage() {
+            try {
+                // Initialize users array if not exists
+                if (!localStorage.getItem('users')) {
+                    localStorage.setItem('users', JSON.stringify([]));
+                }
+
+                // Initialize keys array if not exists
+                if (!localStorage.getItem('keys')) {
+                    localStorage.setItem('keys', JSON.stringify([
+                        { id: 1, key: 'KEYGRATIS-2024-001', used: false },
+                        { id: 2, key: 'KEYGRATIS-2024-002', used: false },
+                        { id: 3, key: 'KEYGRATIS-2024-003', used: false },
+                        { id: 4, key: 'KEYGRATIS-2024-004', used: true },
+                        { id: 5, key: 'KEYGRATIS-2024-005', used: false }
+                    ]));
+                }
+
+                // Initialize activity log if not exists
+                if (!localStorage.getItem('activityLog')) {
+                    localStorage.setItem('activityLog', JSON.stringify([]));
+                }
+
+                // Check admin session
+                const adminSession = localStorage.getItem('isAdmin');
+                if (adminSession === 'true') {
+                    isAdmin = true;
+                }
+            } catch (error) {
+                console.error('LocalStorage error:', error);
+                // Fallback for private browsing mode
+                window.users = [];
+                window.keys = [];
+                window.activityLog = [];
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('isAdmin', isAdmin);
+            } catch (error) {
+                console.error('Save error:', error);
+            }
+        }
+
+        function addActivityLog(action) {
+            try {
+                const logs = JSON.parse(localStorage.getItem('activityLog') || '[]');
+                const newLog = {
+                    id: Date.now(),
+                    action: action,
+                    timestamp: new Date().toISOString()
+                };
+                logs.unshift(newLog);
+                // Keep only last 50 logs
+                if (logs.length > 50) logs.pop();
+                localStorage.setItem('activityLog', JSON.stringify(logs));
+            } catch (error) {
+                console.error('Log error:', error);
+            }
+        }
+
+        // ============================================
+        // TRANSLATION FUNCTIONS
+        // ============================================
+        function updateTranslations() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.dataset.translate;
+                if (t[key]) {
+                    el.innerHTML = t[key];
+                }
+            });
+        }
+
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
+
+        // ============================================
+        // PAGE NAVIGATION
+        // ============================================
+        function showPage(pageName) {
+            const main = document.getElementById('mainContent');
+            if (!main) return;
+            
+            window.scrollTo(0, 0);
+
+            try {
+                switch(pageName) {
+                    case 'home':
+                        main.innerHTML = renderHomePage();
+                        break;
+                    case 'register':
+                        main.innerHTML = renderRegisterPage();
+                        break;
+                    case 'success':
+                        main.innerHTML = renderSuccessPage();
+                        break;
+                    case 'admin-login':
+                        main.innerHTML = renderAdminLoginPage();
+                        break;
+                    case 'admin-panel':
+                        if (isAdmin) {
+                            main.innerHTML = renderAdminPanel();
+                        } else {
+                            showPage('admin-login');
+                        }
+                        break;
+                    case 'terms':
+                        main.innerHTML = renderTermsPage();
+                        break;
+                    case 'privacy':
+                        main.innerHTML = renderPrivacyPage();
+                        break;
+                    default:
+                        main.innerHTML = renderHomePage();
+                }
+            } catch (error) {
+                console.error('Page render error:', error);
+                showToast('Error loading page', 'error');
+            }
+
+            // Close mobile menu
+            const headerRight = document.getElementById('headerRight');
+            if (headerRight) {
+                headerRight.classList.remove('active');
+            }
+        }
+
+        // ============================================
+        // TERMS & PRIVACY PAGES
+        // ============================================
+        function renderTermsPage() {
+            return `
+                <section class="auth-page">
+                    <div class="auth-card" style="max-width: 800px;">
+                        <h2>${t('termsTitle')}</h2>
+                        <div style="text-align: left; color: var(--text-gray); line-height: 1.8;">
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">1. Penggunaan Platform</h3>
+                            <p>Platform ini adalah untuk tujuan pendidikan dan demo sahaja. Semua key yang diedarkan adalah untuk tujuan testing.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">2. Data Peribadi</h3>
+                            <p>Kami hanya menyimpan nama dan nombor telefon untuk tujuan pengurusan key. Data tidak dikongsi dengan pihak ketiga.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">3. Had Penggunaan</h3>
+                            <p>Setiap pengguna hanya boleh mendaftar sekali. Penyalahgunaan akan menyebabkan akses ditamatkan.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">4. Penafian</h3>
+                            <p>Platform ini tidak bertanggungjawab atas sebarang kehilangan atau kerosakan yang berlaku akibat penggunaan key.</p>
+                            
+                            <div class="disclaimer-notice">
+                                ⚠️ Platform ini mematuhi undang-undang perlindungan data Indonesia (UU PDP) dan Malaysia (PDPA).
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="showPage('home')" style="margin-top: 2rem; width: 100%;">${t('backToHome')}</button>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderPrivacyPage() {
+            return `
+                <section class="auth-page">
+                    <div class="auth-card" style="max-width: 800px;">
+                        <h2>${t('privacyTitle')}</h2>
+                        <div style="text-align: left; color: var(--text-gray); line-height: 1.8;">
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">1. Maklumat Yang Dikumpul</h3>
+                            <p>- Nama penuh<br>- Nombor telefon<br>- Tarikh pendaftaran</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">2. Bagaimana Kami Menggunakan Data</h3>
+                            <p>Data digunakan hanya untuk pengurusan dan penghantaran key. Tidak dijual atau dikongsi.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">3. Cookies</h3>
+                            <p>Kami menggunakan cookies untuk meningkatkan pengalaman pengguna. Anda boleh menolak cookies melalui browser.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">4. Keselamatan Data</h3>
+                            <p>Data disimpan dengan enkripsi dan hanya admin yang diberi kuasa boleh mengakses.</p>
+                            
+                            <h3 style="color: var(--neon-blue); margin: 1rem 0;">5. Hak Anda</h3>
+                            <p>Anda berhak meminta pemadaman data anda pada bila-bila masa.</p>
+                            
+                            <div class="disclaimer-notice">
+                                🌍 Platform ini boleh diakses secara global. Kami menghormati undang-undang privasi setiap negara.
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="showPage('home')" style="margin-top: 2rem; width: 100%;">${t('backToHome')}</button>
+                    </div>
+                </section>
+            `;
+        }
+
+        function showTerms() {
+            showPage('terms');
+        }
+
+        function showPrivacy() {
+            showPage('privacy');
+        }
+
+        // ============================================
+        // PAGE RENDERERS
+        // ============================================
+        function renderHomePage() {
+            return `
+                <section class="hero">
+                    <div class="hero-content">
+                        <h1 data-translate="heroTitle">${t('heroTitle')}</h1>
+                        <p data-translate="heroSubtitle">${t('heroSubtitle')}</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showPage('register')">${t('startRegister')}</button>
+                            <button class="btn btn-outline" onclick="document.getElementById('security').scrollIntoView()">${t('learnMore')}</button>
+                        </div>
+                        <div class="disclaimer-notice" style="margin-top: 2rem;">
+                            ⚠️ Platform ini untuk tujuan pendidikan. Tersedia untuk Indonesia, Malaysia & negara lain.
+                        </div>
+                    </div>
+                </section>
+
+                <section class="security" id="security">
+                    <div class="container">
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <div class="security-icon">🔒</div>
+                                <h3 data-translate="security1">${t('security1')}</h3>
+                                <p data-translate="security1Desc">${t('security1Desc')}</p>
+                            </div>
+                            <div class="security-card">
+                                <div class="security-icon">⚡</div>
+                                <h3 data-translate="security2">${t('security2')}</h3>
+                                <p data-translate="security2Desc">${t('security2Desc')}</p>
+                            </div>
+                            <div class="security-card">
+                                <div class="security-icon">🌍</div>
+                                <h3>Akses Global</h3>
+                                <p>Tersedia untuk semua negara tanpa sekatan</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderRegisterPage() {
+            return `
+                <section class="auth-page">
+                    <div class="auth-card">
+                        <h2 data-translate="registerTitle">${t('registerTitle')}</h2>
+                        <p style="text-align: center; color: var(--text-gray); margin-bottom: 2rem;" data-translate="registerSubtitle">${t('registerSubtitle')}</p>
+                        <div class="disclaimer-notice" style="font-size: 0.75rem; margin-bottom: 1rem;">
+                            ⚠️ Dengan mendaftar, anda bersetuju dengan Terma & Syarat dan Dasar Privasi kami.
+                        </div>
+                        <form onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label data-translate="fullName">${t('fullName')}</label>
+                                <input type="text" id="regName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="phone">${t('phone')}</label>
+                                <input type="tel" id="regPhone" required placeholder="+62 812 3456 7890">
+                                <p class="form-note" data-translate="phoneNote">${t('phoneNote')}</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;" data-translate="registerBtn">${t('registerBtn')}</button>
+                        </form>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderSuccessPage() {
+            return `
+                <section class="auth-page">
+                    <div class="auth-card success-card">
+                        <div class="success-icon">✅</div>
+                        <h2 data-translate="successTitle">${t('successTitle')}</h2>
+                        <p data-translate="successMessage">${t('successMessage')}</p>
+                        <div class="warning-message" data-translate="warningMessage">${t('warningMessage')}</div>
+                        <button class="btn btn-primary" onclick="showPage('home')" data-translate="backToHome">${t('backToHome')}</button>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAdminLoginPage() {
+            return `
+                <section class="auth-page">
+                    <div class="auth-card">
+                        <h2 data-translate="adminLogin">${t('adminLogin')}</h2>
+                        <p style="text-align: center; color: var(--text-gray); margin-bottom: 2rem;" data-translate="adminCredentials">${t('adminCredentials')}</p>
+                        <form onsubmit="handleAdminLogin(event)">
+                            <div class="form-group">
+                                <label data-translate="username">${t('username')}</label>
+                                <input type="text" id="adminUsername" required placeholder="ADAM">
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="password">${t('password')}</label>
+                                <input type="password" id="adminPassword" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;" data-translate="loginBtn">${t('loginBtn')}</button>
+                        </form>
+                        <div class="auth-switch text-center" style="margin-top: 1.5rem;">
+                            <a href="#" onclick="showPage('home')" style="color: var(--neon-blue);">← ${t('backToHome')}</a>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAdminPanel() {
+            let users = [], keys = [], logs = [];
+            
+            try {
+                users = JSON.parse(localStorage.getItem('users') || '[]');
+                keys = JSON.parse(localStorage.getItem('keys') || '[]');
+                logs = JSON.parse(localStorage.getItem('activityLog') || '[]');
+            } catch (e) {
+                console.error('Load error:', e);
+            }
+            
+            const pendingCount = users.filter(u => u.status === 'pending').length;
+            const sentCount = users.filter(u => u.status === 'sent').length;
+            const availableKeys = keys.filter(k => !k.used).length;
+
+            return `
+                <section class="admin-panel">
+                    <div class="container">
+                        <div class="admin-header">
+                            <h1 data-translate="adminPanel">${t('adminPanel')}</h1>
+                            <div class="admin-actions">
+                                <button class="btn btn-outline" onclick="showPage('home')">${t('home')}</button>
+                                <button class="btn btn-danger" onclick="logout()" data-translate="logout">${t('logout')}</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3 data-translate="totalUsers">${t('totalUsers')}</h3>
+                                <div class="number">${users.length}</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 data-translate="keysSent">${t('keysSent')}</h3>
+                                <div class="number">${sentCount}</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 data-translate="pending">${t('pending')}</h3>
+                                <div class="number">${pendingCount}</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>${t('keys')} Tersedia</h3>
+                                <div class="number">${availableKeys}</div>
+                            </div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h2 data-translate="userList">${t('userList')}</h2>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th data-translate="name">${t('name')}</th>
+                                            <th data-translate="phone">${t('phone')}</th>
+                                            <th data-translate="registeredAt">${t('registeredAt')}</th>
+                                            <th data-translate="minutesAgo">${t('minutesAgo')}</th>
+                                            <th data-translate="status">${t('status')}</th>
+                                            <th data-translate="action">${t('action')}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${users.length === 0 ? `
+                                            <tr>
+                                                <td colspan="7" style="text-align: center; padding: 2rem;" data-translate="noUsers">${t('noUsers')}</td>
+                                            </tr>
+                                        ` : users.map((user, index) => {
+                                            const minutesAgo = Math.floor((Date.now() - new Date(user.registeredAt).getTime()) / 60000);
+                                            return `
+                                                <tr>
+                                                    <td>${index + 1}</td>
+                                                    <td>${escapeHtml(user.name)}</td>
+                                                    <td>${escapeHtml(user.phone)}</td>
+                                                    <td>${new Date(user.registeredAt).toLocaleString(currentLang)}</td>
+                                                    <td>${minutesAgo} ${t('minutesAgo')}</td>
+                                                    <td>
+                                                        <span class="status-badge status-${user.status}">
+                                                            ${user.status === 'pending' ? t('pending') : t('keysSent')}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        ${user.status === 'pending' ? `
+                                                            <button class="btn btn-success" style="padding: 6px 15px; font-size: 0.85rem;" 
+                                                                onclick="openKeyModal(${user.id})">${t('sendKey')}</button>
+                                                        ` : `<span style="color: var(--text-dim);">${escapeHtml(user.key) || '-'}</span>`}
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h2 data-translate="keyManagement">${t('keyManagement')}</h2>
+                            <div class="key-input-group">
+                                <input type="text" id="newKey" placeholder="Masukkan key baru...">
+                                <button class="btn btn-primary" onclick="addNewKey()" data-translate="addKey">${t('addKey')}</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th data-translate="key">${t('key')}</th>
+                                            <th data-translate="used">${t('used')}</th>
+                                            <th data-translate="action">${t('action')}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${keys.length === 0 ? `
+                                            <tr>
+                                                <td colspan="4" style="text-align: center; padding: 2rem;" data-translate="noKeys">${t('noKeys')}</td>
+                                            </tr>
+                                        ` : keys.map((key, index) => `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${escapeHtml(key.key)}</td>
+                                                <td>
+                                                    <span class="status-badge status-${key.used ? 'used' : 'pending'}">
+                                                        ${key.used ? t('yes') : t('no')}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-danger" style="padding: 6px 15px; font-size: 0.85rem;" 
+                                                        onclick="deleteKey(${key.id})">${t('delete')}</button>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h2 data-translate="activityLog">${t('activityLog')}</h2>
+                            <div class="activity-log">
+                                ${logs.length === 0 ? `
+                                    <p style="text-align: center; color: var(--text-dim); padding: 1rem;">Tiada aktiviti</p>
+                                ` : logs.map(log => `
+                                    <div class="log-item">
+                                        <span class="log-time">${new Date(log.timestamp).toLocaleString(currentLang)}</span>
+                                        ${escapeHtml(log.action)}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // ============================================
+        // SECURITY: HTML Escape Function
+        // ============================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================================
+        // FORM HANDLERS
+        // ============================================
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+
+            // Validate phone format (+62 or +60)
+            const phoneRegex = /^(\+62|\+60)[0-9]{8,12}$/;
+            const cleanPhone = phone.replace(/\s/g, '');
+            
+            if (!phoneRegex.test(cleanPhone)) {
+                showToast('Format nombor telefon tidak sah! Gunakan +62 atau +60', 'error');
+                return;
+            }
+
+            let users = [];
+            try {
+                users = JSON.parse(localStorage.getItem('users') || '[]');
+            } catch (e) {
+                users = [];
+            }
+            
+            // Check if phone already exists
+            if (users.find(u => u.phone === cleanPhone)) {
+                showToast('Nombor telefon sudah terdaftar!', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                phone: cleanPhone,
+                status: 'pending',
+                key: null,
+                registeredAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            
+            try {
+                localStorage.setItem('users', JSON.stringify(users));
+            } catch (e) {
+                console.error('Save error:', e);
+            }
+            
+            // Add to activity log
+            addActivityLog(`User baru terdaftar: ${name} (${cleanPhone})`);
+
+            console.log('New user registered:', newUser);
+            showToast('Pendaftaran berjaya!', 'success');
+            showPage('success');
+        }
+
+        // ============================================
+        // ADMIN LOGIN HANDLER
+        // ============================================
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Admin credentials: ADAM / 161689
+            if (username === 'ADAM' && password === '161689') {
+                isAdmin = true;
+                saveToLocalStorage();
+                addActivityLog('Admin login berjaya');
+                showToast('Admin login berjaya!', 'success');
+                showPage('admin-panel');
+            } else {
+                showToast('Username atau password salah!', 'error');
+            }
+        }
+
+        // ============================================
+        // ADMIN FUNCTIONS
+        // ============================================
+        function openKeyModal(userId) {
+            selectedUserId = userId;
+            let keys = [];
+            try {
+                keys = JSON.parse(localStorage.getItem('keys') || '[]');
+            } catch (e) {
+                keys = [];
+            }
+            
+            const availableKeys = keys.filter(k => !k.used);
+
+            const keySelect = document.getElementById('keySelect');
+            if (keySelect) {
+                keySelect.innerHTML = availableKeys.map(key => 
+                    `<option value="${key.id}">${escapeHtml(key.key)}</option>`
+                ).join('');
+            }
+
+            if (availableKeys.length === 0) {
+                showToast('Tiada key tersedia!', 'error');
+                return;
+            }
+
+            document.getElementById('keyModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('keyModal').classList.add('hidden');
+            selectedUserId = null;
+        }
+
+        function confirmSendKey() {
+            const keyId = parseInt(document.getElementById('keySelect').value);
+            const message = document.getElementById('keyMessage').value;
+
+            let users = [], keys = [];
+            try {
+                users = JSON.parse(localStorage.getItem('users') || '[]');
+                keys = JSON.parse(localStorage.getItem('keys') || '[]');
+            } catch (e) {
+                showToast('Error accessing data', 'error');
+                return;
+            }
+            
+            const userIndex = users.findIndex(u => u.id === selectedUserId);
+            const keyIndex = keys.findIndex(k => k.id === keyId);
+
+            if (userIndex !== -1 && keyIndex !== -1) {
+                users[userIndex].status = 'sent';
+                users[userIndex].key = keys[keyIndex].key;
+                users[userIndex].keySentAt = new Date().toISOString();
+                
+                try {
+                    localStorage.setItem('users', JSON.stringify(users));
+                } catch (e) {
+                    console.error('Save error:', e);
+                }
+
+                keys[keyIndex].used = true;
+                
+                try {
+                    localStorage.setItem('keys', JSON.stringify(keys));
+                } catch (e) {
+                    console.error('Save error:', e);
+                }
+
+                addActivityLog(`Key dihantar kepada: ${users[userIndex].name} (${users[userIndex].phone})`);
+
+                console.log('Key sent to user:', users[userIndex]);
+                showToast('Key berjaya dihantar!', 'success');
+                closeModal();
+                showPage('admin-panel');
+            }
+        }
+
+        function addNewKey() {
+            const keyValue = document.getElementById('newKey').value.trim();
+            
+            if (!keyValue) {
+                showToast('Masukkan value key!', 'error');
+                return;
+            }
+
+            let keys = [];
+            try {
+                keys = JSON.parse(localStorage.getItem('keys') || '[]');
+            } catch (e) {
+                keys = [];
+            }
+            
+            const newKey = {
+                id: Date.now(),
+                key: keyValue,
+                used: false
+            };
+
+            keys.push(newKey);
+            
+            try {
+                localStorage.setItem('keys', JSON.stringify(keys));
+            } catch (e) {
+                console.error('Save error:', e);
+            }
+
+            addActivityLog(`Key baru ditambah: ${keyValue}`);
+
+            console.log('New key added:', newKey);
+            showToast('Key berjaya ditambah!', 'success');
+            document.getElementById('newKey').value = '';
+            showPage('admin-panel');
+        }
+
+        function deleteKey(keyId) {
+            if (!confirm('Adakah anda pasti ingin memadam key ini?')) {
+                return;
+            }
+
+            let keys = [];
+            try {
+                keys = JSON.parse(localStorage.getItem('keys') || '[]');
+            } catch (e) {
+                keys = [];
+            }
+            
+            const keyToDelete = keys.find(k => k.id === keyId);
+            const filteredKeys = keys.filter(k => k.id !== keyId);
+            
+            try {
+                localStorage.setItem('keys', JSON.stringify(filteredKeys));
+            } catch (e) {
+                console.error('Save error:', e);
+            }
+
+            addActivityLog(`Key dipadam: ${keyToDelete ? keyToDelete.key : keyId}`);
+
+            console.log('Key deleted:', keyId);
+            showToast('Key berjaya dipadam!', 'success');
+            showPage('admin-panel');
+        }
+
+        function logout() {
+            isAdmin = false;
+            
+            try {
+                localStorage.removeItem('isAdmin');
+            } catch (e) {
+                console.error('Logout error:', e);
+            }
+            
+            addActivityLog('Admin logout');
+            showToast('Logout berjaya!', 'info');
+            showPage('home');
+        }
+
+        // ============================================
+        // TOAST NOTIFICATION
+        // ============================================
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            
+            toast.textContent = message;
+            toast.className = `toast toast-${type}`;
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Auto-refresh admin panel every 30 seconds
+        setInterval(() => {
+            if (isAdmin && document.getElementById('mainContent') && 
+                document.getElementById('mainContent').innerHTML.includes('admin-panel')) {
+                showPage('admin-panel');
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
